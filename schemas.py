@@ -1,11 +1,12 @@
-from typing import Callable, Any
+from typing import Callable
 
 from google.genai import types
 
 from config import WORKING_DIR
 from functions.get_file_content import get_file_content, schema_get_file_content
 from functions.get_files_info import get_files_info, schema_get_files_info
-from functions.run_file import run_python_file, schema_run_file
+from functions.run_command import run_command, schema_run_cmd
+from functions.run_python_file import run_python_file, schema_run_python_file
 from functions.write_file import schema_write_file, write_file
 
 available_functions: types.Tool = types.Tool(
@@ -13,7 +14,8 @@ available_functions: types.Tool = types.Tool(
     schema_get_files_info,
     schema_get_file_content,
     schema_write_file,
-    schema_run_file,
+    schema_run_python_file,
+    schema_run_cmd,
   ]
 )
 
@@ -26,6 +28,7 @@ def call_function(
     "get_files_info": get_files_info,
     "write_file": write_file,
     "run_python_file": run_python_file,
+    "run_command": run_command,
   }
   if verbose:
     print(f" - Calling function: {function_call_part.name}({function_call_part.args})")
@@ -44,7 +47,7 @@ def call_function(
       ],
     )
 
-  args: dict[str, Any] = dict(function_call_part.args)  # pyright: ignore[reportCallIssue, reportArgumentType]
+  args: dict[bytes, bytes] = dict(function_call_part.args)  # pyright: ignore[reportCallIssue, reportArgumentType]
   args["working_dir"] = WORKING_DIR  # pyright: ignore[reportArgumentType]
   fn_result: str = functions[fn_name](**args)  # pyright: ignore[reportCallIssue]
   return types.Content(

@@ -7,7 +7,7 @@ def validate_path(working_dir: str, file_path: str) -> Path | None:
   return (abs_wrk_dir, full_path) if valid else None
   """
   abs_wrk_dir: Path = Path(working_dir).resolve()
-  full_path = (abs_wrk_dir / file_path).resolve()
+  full_path: Path = (abs_wrk_dir / file_path).resolve()
 
   try:
     # check if path in wrk_dir
@@ -15,3 +15,18 @@ def validate_path(working_dir: str, file_path: str) -> Path | None:
     return full_path
   except ValueError:
     return None
+
+
+def looks_like_file_path(arg: str) -> bool:
+  # ignor flags
+  if arg.startswith("-"):
+    return False
+
+  # skip abs path too, validate_path will check that
+  if arg.startswith("/"):
+    return False
+
+  if "/" in arg or "." in arg.split("/")[-1]:
+    return True
+
+  return False

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from config import GEMINI_MODEL, HEADER, MAX_TRIES
+from config import GEMINI_MODEL, HEADER, MAX_TRIES, TITLE
 from prompts import system_prompt
 from schemas import available_functions, call_function
 
@@ -24,8 +24,9 @@ def main() -> None:
     os.system("cls")
   else:
     os.system("clear")
+
+  print(TITLE)
   print(HEADER)
-  print(" ai codihhn agent, so that you can goon rather than code\n")
 
   while True:
     try:
