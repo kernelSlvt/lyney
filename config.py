@@ -1,3 +1,5 @@
+from typing import Any
+
 WORKING_DIR: str = "./calculator"
 
 GEMINI_MODEL: str = "gemini-2.5-flash-lite"
@@ -29,6 +31,71 @@ BINARY_BLOCKLIST: list[str] = [
   "wget",
   "curl",
 ]
+
+LANGUAGE_REGISTRY: dict[str, dict[str, Any]] = {
+  "python": {
+    "extensions": [".py", ".pyw"],
+    "run": ["python3", "{file}"],
+    "format": ["black", "."],
+    "lint": ["pylint", "{file}"],
+    "test": ["pytest"],
+    "package_manager": "uv",
+  },
+  "javascript": {
+    "extensions": [".js", ".mjs"],
+    "run": ["node", "{file}"],
+    "format": ["prettier", "--write", "."],
+    "lint": ["eslint", "."],
+    "test": ["npm", "test"],
+    "package_manager": "npm",
+  },
+  "typescript": {
+    "extensions": [".ts", ".tsx"],
+    "run": ["tsx", "{file}"],
+    "format": ["prettier", "--write", "."],
+    "lint": ["eslint", "."],
+    "test": ["npm", "test"],
+    "package_manager": "npm",
+    "compile": ["tsc"],
+  },
+  "go": {
+    "extensions": [".go"],
+    "run": ["go", "run", "{file}"],
+    "format": ["gofmt", "-w", "."],
+    "lint": ["golangci-lint", "run"],
+    "test": ["go", "test", "./..."],
+    "build": ["go", "build"],
+    "package_manager": "go",
+  },
+  "rust": {
+    "extensions": [".rs"],
+    "run": ["cargo", "run"],
+    "format": ["cargo", "fmt"],
+    "lint": ["cargo", "clippy"],
+    "test": ["cargo", "test"],
+    "build": ["cargo", "build"],
+    "package_manager": "cargo",
+  },
+  "java": {
+    "extensions": [".java"],
+    "compile": ["javac", "{file}"],
+    "run": ["java", "{class}"],
+    "format": ["google-java-format", "-r", "."],
+    "test": ["mvn", "test"],  # or gradle
+    "package_manager": "maven",  # or gradle
+  },
+  # need to revise c/cpp part, but for now its alright
+  "c": {
+    "extensions": [".c"],
+    "compile": ["gcc", "-o", "{output}", "{file}"],
+    "run": ["./{output}"],
+  },
+  "cpp": {
+    "extensions": [".cpp", ".cc", ".cxx"],
+    "compile": ["g++", "-o", "{output}", "{file}"],
+    "run": ["./{output}"],
+  },
+}
 
 
 TITLE: str = """
