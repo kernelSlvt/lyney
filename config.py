@@ -6,6 +6,21 @@ GEMINI_MODEL: str = "gemini-2.5-flash-lite"
 MAX_CHARS_TO_READ: int = 10000
 MAX_TRIES: int = 25
 TIMEOUT_SECS: int = 30
+
+TITLE: str = """
+  █ ▄   ▄ ▄▄▄▄  ▗▞▀▚▖▄   ▄
+  █ █   █ █   █ ▐▛▀▀▘█   █
+  █  ▀▀▀█ █   █ ▝▚▄▄▖ ▀▀▀█
+  █ ▄   █            ▄   █
+    ▀▀▀              ▀▀▀
+"""
+
+HEADER: str = f"""
+ ai codihhn agent, so that you can goon rather than code
+ Model: {GEMINI_MODEL}
+ WARNING: wip tool. proceed with caution. only use for testing.
+"""
+
 BINARY_ALLOWLIST: list[str] = [
   "python3",
   "node",
@@ -96,18 +111,3 @@ LANGUAGE_REGISTRY: dict[str, dict[str, Any]] = {
     "run": ["./{output}"],
   },
 }
-
-
-TITLE: str = """
-  █ ▄   ▄ ▄▄▄▄  ▗▞▀▚▖▄   ▄
-  █ █   █ █   █ ▐▛▀▀▘█   █
-  █  ▀▀▀█ █   █ ▝▚▄▄▖ ▀▀▀█
-  █ ▄   █            ▄   █
-    ▀▀▀              ▀▀▀
-"""
-
-HEADER: str = f"""
- ai codihhn agent, so that you can goon rather than code
- Model: {GEMINI_MODEL}
- WARNING: wip tool. proceed with caution. only use for testing.
-"""
